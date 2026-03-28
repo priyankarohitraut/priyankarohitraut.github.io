@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priyanka Raut | DevOps Engineer</title>
+  <meta name="description" content="Priyanka Raut - Aspiring DevOps Engineer | AWS, Azure, Docker, Kubernetes, Terraform, Jenkins, CI/CD">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --bg2: #111827;
+      --bg3: #1a2035;
+      --text: #e2e8f0;
+      --text2: #94a3b8;
+      --accent: #00d4aa;
+      --accent2: #0096ff;
+      --border: rgba(255,255,255,0.06);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: 0.2s; }
+    a:hover { color: var(--accent2); }
+
+    /* === NAV === */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 14, 26, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0 20px;
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 18px;
+      color: #fff;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+
+    .nav-links a {
+      color: var(--text2);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .hamburger { display: none; cursor: pointer; color: #fff; font-size: 24px; background: none; border: none; }
+
+    /* === HERO === */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 20px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(0,212,170,0.08), transparent 70%);
+      top: -100px;
+      right: -100px;
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(0,150,255,0.06), transparent 70%);
+      bottom: -50px;
+      left: -100px;
+      border-radius: 50%;
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 700px; }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      background: rgba(0,212,170,0.1);
+      border: 1px solid rgba(0,212,170,0.2);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .hero h1 .gradient {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text2);
+      margin-bottom: 32px;
+      max-width: 550px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0e1a;
+    }
+
+    .btn-primary:hover { background: #00e6b8; color: #0a0e1a; }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* === SECTIONS === */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .section-subtitle {
+      color: var(--text2);
+      font-size: 16px;
+      margin-bottom: 48px;
+    }
+
+    .section-line {
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 2px;
+      margin-bottom: 16px;
+    }
+
+    /* === ABOUT === */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text2);
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    .about-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .info-item {
+      padding: 16px;
+      background: var(--bg2);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .info-item .label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .info-item .value { font-size: 14px; font-weight: 600; color: #fff; }
+
+    /* === SKILLS === */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      padding: 24px;
+      background: var(--bg2);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: 0.3s;
+    }
+
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .skill-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-card h3 .icon { font-size: 20px; }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tag {
+      padding: 4px 10px;
+      background: rgba(0,212,170,0.08);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* === PROJECTS === */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      padding: 28px;
+      background: var(--bg2);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card:hover { border-color: var(--accent2); }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: 0.3s;
+    }
+
+    .project-card:hover::before { opacity: 1; }
+
+    .project-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .project-card h3 { font-size: 18px; font-weight: 600; color: #fff; margin-bottom: 10px; }
+
+    .project-card p { font-size: 14px; color: var(--text2); margin-bottom: 16px; line-height: 1.7; }
+
+    .project-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+
+    .tool-tag {
+      padding: 3px 10px;
+      background: rgba(0,150,255,0.08);
+      border-radius: 5px;
+      font-size: 11px;
+      color: var(--accent2);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .project-link {
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* === CERTIFICATIONS === */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .cert-card {
+      padding: 20px;
+      background: var(--bg2);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .cert-card h4 { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .cert-card p { font-size: 12px; color: var(--text2); }
+
+    /* === CONTACT === */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .contact-card {
+      padding: 24px;
+      background: var(--bg2);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .contact-card:hover { border-color: var(--accent); }
+
+    .contact-card .c-icon { font-size: 28px; margin-bottom: 12px; }
+    .contact-card .c-label { font-size: 12px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .contact-card .c-value { font-size: 14px; font-weight: 500; color: #fff; word-break: break-all; }
+
+    /* === FOOTER === */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text2);
+      font-size: 13px;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.active { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--bg); padding: 20px; border-bottom: 1px solid var(--border); }
+      .hamburger { display: block; }
+      .hero h1 { font-size: 32px; }
+      .hero p { font-size: 15px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .about-info { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">&lt;<span>PR</span>/&gt;</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certs">Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('active')">&#9776;</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">OPEN TO WORK</div>
+      <h1>Hi, I'm <span class="gradient">Priyanka Raut</span></h1>
+      <p>Aspiring DevOps Engineer passionate about automating infrastructure, building CI/CD pipelines, and deploying on cloud.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View Projects &#8595;</a>
+        <a href="https://github.com/priyankarohitraut" target="_blank" class="btn btn-outline">GitHub &#8599;</a>
+        <a href="https://linkedin.com/in/priyankaraut-devops" target="_blank" class="btn btn-outline">LinkedIn &#8599;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-line"></div>
+    <h2 class="section-title">About Me</h2>
+    <p class="section-subtitle">From Science to DevOps — building my path through hands-on projects.</p>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a BSc graduate transitioning into DevOps Engineering through focused self-study in Linux administration, containerization, CI/CD pipelines, infrastructure as code, and cloud services on AWS and Azure.</p>
+        <p>I've built multiple end-to-end projects involving Docker, Kubernetes, Terraform, Jenkins, GitHub Actions, and Azure DevOps Pipelines. I learn by building, breaking, and fixing things.</p>
+        <p>I'm looking for an entry-level DevOps or Cloud Support role where I can contribute while continuing to grow.</p>
+      </div>
+      <div class="about-info">
+        <div class="info-item">
+          <div class="label">Name</div>
+          <div class="value">Priyanka Raut</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Location</div>
+          <div class="value">Pune, Maharashtra</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Education</div>
+          <div class="value">BSc (2021-2024)</div>
+        </div>
+        <div class="info-item">
+          <div class="label">Languages</div>
+          <div class="value">English, Hindi, Marathi</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-line"></div>
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-subtitle">Tools and technologies I work with.</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3><span class="icon">&#9729;</span> Cloud Platforms</h3>
+        <div class="skill-tags">
+          <span class="tag">AWS EC2</span>
+          <span class="tag">S3</span>
+          <span class="tag">IAM</span>
+          <span class="tag">VPC</span>
+          <span class="tag">Azure Pipelines</span>
+          <span class="tag">Azure Repos</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="icon">&#9638;</span> Containers & Orchestration</h3>
+        <div class="skill-tags">
+          <span class="tag">Docker</span>
+          <span class="tag">Dockerfile</span>
+          <span class="tag">Docker Compose</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Minikube</span>
+          <span class="tag">kubectl</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="icon">&#9881;</span> CI/CD Pipelines</h3>
+        <div class="skill-tags">
+          <span class="tag">Jenkins</span>
+          <span class="tag">GitHub Actions</span>
+          <span class="tag">Azure DevOps</span>
+          <span class="tag">YAML</span>
+          <span class="tag">Webhooks</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="icon">&#916;</span> Infrastructure as Code</h3>
+        <div class="skill-tags">
+          <span class="tag">Terraform</span>
+          <span class="tag">HCL</span>
+          <span class="tag">Remote State</span>
+          <span class="tag">AWS Provider</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="icon">&#9733;</span> Linux & Scripting</h3>
+        <div class="skill-tags">
+          <span class="tag">Linux</span>
+          <span class="tag">Bash</span>
+          <span class="tag">SSH</span>
+          <span class="tag">Cron</span>
+          <span class="tag">Permissions</span>
+          <span class="tag">Process Mgmt</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="icon">&#10070;</span> Version Control</h3>
+        <div class="skill-tags">
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Branching</span>
+          <span class="tag">Pull Requests</span>
+          <span class="tag">Merge Conflicts</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-line"></div>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-subtitle">Hands-on projects demonstrating real-world DevOps practices.</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <h3>Automated Docker Build & Deploy with Jenkins</h3>
+        <p>Set up a Jenkins server on Linux with GitHub webhooks to auto-build, test, and push a Dockerized Node.js app. Includes a Bash cleanup script to remove old images after every build.</p>
+        <div class="project-tools">
+          <span class="tool-tag">Linux</span>
+          <span class="tool-tag">Docker</span>
+          <span class="tool-tag">Jenkins</span>
+          <span class="tool-tag">GitHub</span>
+          <span class="tool-tag">Bash</span>
+          <span class="tool-tag">Node.js</span>
+        </div>
+        <a href="https://github.com/priyankarohitraut/docker-jenkins-cicd" target="_blank" class="project-link">View on GitHub &#8599;</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <h3>Two-Tier App Deployment on Kubernetes</h3>
+        <p>Containerized a frontend (Nginx) and backend (Flask) app, deployed on Minikube with Kubernetes manifests — deployments, services, ConfigMaps, namespaces, and replica sets.</p>
+        <div class="project-tools">
+          <span class="tool-tag">Docker</span>
+          <span class="tool-tag">Kubernetes</span>
+          <span class="tool-tag">Minikube</span>
+          <span class="tool-tag">kubectl</span>
+          <span class="tool-tag">Flask</span>
+          <span class="tool-tag">Nginx</span>
+        </div>
+        <a href="https://github.com/priyankarohitraut/kubernetes-two-tier-app" target="_blank" class="project-link">View on GitHub &#8599;</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <h3>AWS Infrastructure with Terraform & GitHub Actions</h3>
+        <p>Wrote Terraform configs to provision EC2, S3, IAM, and Security Groups on AWS. GitHub Actions runs terraform plan on PRs and terraform apply on merge to main.</p>
+        <div class="project-tools">
+          <span class="tool-tag">Terraform</span>
+          <span class="tool-tag">AWS</span>
+          <span class="tool-tag">EC2</span>
+          <span class="tool-tag">S3</span>
+          <span class="tool-tag">IAM</span>
+          <span class="tool-tag">GitHub Actions</span>
+        </div>
+        <a href="https://github.com/priyankarohitraut/terraform-aws-github-actions" target="_blank" class="project-link">View on GitHub &#8599;</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">04</div>
+        <h3>CI/CD Pipeline with Azure DevOps</h3>
+        <p>Built a YAML-based Azure Pipeline for a Flask app — installs deps, runs tests, builds Docker image, and pushes to Azure Container Registry. Includes branch policies and auto-triggers.</p>
+        <div class="project-tools">
+          <span class="tool-tag">Azure DevOps</span>
+          <span class="tool-tag">Azure Repos</span>
+          <span class="tool-tag">Azure Pipelines</span>
+          <span class="tool-tag">Docker</span>
+          <span class="tool-tag">Flask</span>
+          <span class="tool-tag">pytest</span>
+        </div>
+        <a href="https://github.com/priyankarohitraut/azure-devops-cicd" target="_blank" class="project-link">View on GitHub &#8599;</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certs">
+    <div class="section-line"></div>
+    <h2 class="section-title">Certifications</h2>
+    <p class="section-subtitle">Continuous learning through recognized platforms.</p>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <h4>AWS Cloud Practitioner Essentials</h4>
+        <p>AWS Skill Builder</p>
+      </div>
+      <div class="cert-card">
+        <h4>Introduction to Kubernetes</h4>
+        <p>Linux Foundation (edX)</p>
+      </div>
+      <div class="cert-card">
+        <h4>Docker for Beginners</h4>
+        <p>KodeKloud</p>
+      </div>
+      <div class="cert-card">
+        <h4>HashiCorp Terraform - Get Started</h4>
+        <p>HashiCorp Learn</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-line"></div>
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-subtitle">I'm open to entry-level DevOps roles, internships, and collaborations.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="c-icon">&#9993;</div>
+        <div class="c-label">Email</div>
+        <div class="c-value"><a href="mailto:priyankaraut1922@gmail.com">priyankaraut1922@gmail.com</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">&#128100;</div>
+        <div class="c-label">LinkedIn</div>
+        <div class="c-value"><a href="https://linkedin.com/in/priyankaraut-devops" target="_blank">priyankaraut-devops</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">&#128187;</div>
+        <div class="c-label">GitHub</div>
+        <div class="c-value"><a href="https://github.com/priyankarohitraut" target="_blank">priyankarohitraut</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="c-icon">&#128205;</div>
+        <div class="c-label">Location</div>
+        <div class="c-value">Pune, Maharashtra, India</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Priyanka Raut. Built with passion for DevOps.</p>
+  </footer>
+
+</body>
+</html>
